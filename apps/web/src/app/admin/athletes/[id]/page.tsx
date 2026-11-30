@@ -2,6 +2,7 @@
 
 import { use } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useAthlete, useUpdateAthlete } from '@/hooks/useAthletes';
 import { AthleteForm } from '../_AthleteForm';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -9,6 +10,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 export default function EditAthletePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
+  const t = useTranslations('admin_athletes');
   const { data: athlete, isLoading } = useAthlete(id);
   const updateMutation = useUpdateAthlete(id);
 
@@ -26,7 +28,7 @@ export default function EditAthletePage({ params }: { params: Promise<{ id: stri
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-8">
         <h1 className="text-2xl font-black text-white">
-          {athlete ? `${athlete.firstName} ${athlete.lastName}` : 'Редактировать спортсмена'}
+          {athlete ? `${athlete.firstName} ${athlete.lastName}` : t('edit_title')}
         </h1>
         {athlete?.slug && (
           <p className="text-xs mt-1 font-mono" style={{ color: 'var(--color-text-secondary)' }}>
