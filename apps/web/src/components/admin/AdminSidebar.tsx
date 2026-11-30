@@ -6,21 +6,27 @@ import { useEffect } from 'react';
 import { useCurrentUser, clearStoredUser } from '@/hooks/useCurrentUser';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
+import { useTranslations } from 'next-intl';
 
 interface NavItem {
   href: string;
-  label: string;
+  labelKey: string;
   icon: string;
   roles?: string[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '/admin', label: 'Dashboard', icon: '▪' },
-  { href: '/admin/tournaments', label: 'Турниры', icon: '🏆', roles: ['admin', 'organizer'] },
-  { href: '/admin/athletes', label: 'Спортсмены', icon: '🥊', roles: ['admin', 'organizer'] },
-  { href: '/admin/news', label: 'Новости', icon: '📰', roles: ['admin', 'editor'] },
-  { href: '/admin/business', label: 'Бизнес', icon: '💼', roles: ['admin', 'editor'] },
-  { href: '/admin/users', label: 'Пользователи', icon: '👥', roles: ['admin'] },
+  { href: '/admin', labelKey: 'nav_dashboard', icon: '▪' },
+  {
+    href: '/admin/tournaments',
+    labelKey: 'nav_tournaments',
+    icon: '🏆',
+    roles: ['admin', 'organizer'],
+  },
+  { href: '/admin/athletes', labelKey: 'nav_athletes', icon: '🥊', roles: ['admin', 'organizer'] },
+  { href: '/admin/news', labelKey: 'nav_news', icon: '📰', roles: ['admin', 'editor'] },
+  { href: '/admin/business', labelKey: 'nav_business', icon: '💼', roles: ['admin', 'editor'] },
+  { href: '/admin/users', labelKey: 'nav_users', icon: '👥', roles: ['admin'] },
 ];
 
 export interface AdminSidebarProps {
@@ -30,6 +36,7 @@ export interface AdminSidebarProps {
 
 export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
+  const t = useTranslations('admin');
   const { data: user } = useCurrentUser();
   const queryClient = useQueryClient();
 
@@ -110,10 +117,18 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close navigation"
+            aria-label={t('nav_close')}
             className="md:hidden p-1 -mr-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
               <line x1="6" y1="6" x2="18" y2="18" />
               <line x1="6" y1="18" x2="18" y2="6" />
             </svg>
@@ -143,7 +158,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
               }}
             >
               <span className="text-base">{item.icon}</span>
-              {item.label}
+              {t(item.labelKey)}
             </Link>
           );
         })}
@@ -163,7 +178,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
             e.currentTarget.style.backgroundColor = 'transparent';
           }}
         >
-          <span>←</span> На сайт
+          <span>←</span> {t('nav_to_site')}
         </Link>
         {user && (
           <div className="px-3 py-2">
@@ -186,7 +201,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
             e.currentTarget.style.backgroundColor = 'transparent';
           }}
         >
-          <span>↩</span> Выйти
+          <span>↩</span> {t('nav_logout')}
         </button>
       </div>
     </aside>
